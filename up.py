@@ -41,7 +41,9 @@ import speech_recognition as sr
 import msvcrt
 
 # 🔑 तुमची गुगल जेमिनी MASTER API की
-GOOGLE_API_KEY = " use your own google gemini api key here to run the code successfully "
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+if not GOOGLE_API_KEY:
+    raise RuntimeError("Missing GOOGLE_API_KEY. Set it in your environment before starting Niva.")
 client = genai.Client(api_key=GOOGLE_API_KEY)
 
 current_hour = datetime.datetime.now().hour
@@ -98,8 +100,8 @@ last_whatsapp_contact = ""
 CURRENT_COMMAND_LANG = "english" 
 
 # 📧 Email Credentials
-SENDER_EMAIL = "ddkale73@gmail.com"
-APP_PASSWORD = "dwfrfwtksywkngzv"
+SENDER_EMAIL = os.getenv("NIVA_SENDER_EMAIL", "ddkale73@gmail.com")
+APP_PASSWORD = os.getenv("NIVA_GMAIL_APP_PASSWORD", "")
 
 # 🚀 AI SERVER CRASH PROTECTION (RETRY SYSTEM) 🚀
 def ask_ai_safe(prompt, use_search=False):
