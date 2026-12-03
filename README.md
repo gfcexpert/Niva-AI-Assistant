@@ -298,14 +298,25 @@ python up.py
 
 ### Google Gemini
 
-The current source creates a Google Gen AI client and configures the `gemini-2.5-flash` model. The API key is currently assigned directly in `up.py` as a placeholder.
+The application reads the Gemini API key from the `GOOGLE_API_KEY` environment variable. It no longer stores the key in `up.py`.
 
 1. Create or access a Google AI Studio API key: https://aistudio.google.com/apikey
-2. Open `up.py`.
-3. Replace the placeholder key with your own valid key for local testing.
-4. Keep the key private and never commit a real key to GitHub.
+2. In PowerShell, set the key for the current terminal session:
 
-**Recommended improvement:** Move the key to an environment variable such as `GOOGLE_API_KEY` and load it with `os.getenv()`. The current script does not yet load this setting from a `.env` file.
+```powershell
+$env:GOOGLE_API_KEY = "YOUR_GEMINI_API_KEY"
+```
+
+3. Keep the key private. Never paste a real key into source code, README files, screenshots or Git commits.
+
+The email integration reads `NIVA_SENDER_EMAIL` and `NIVA_GMAIL_APP_PASSWORD` from environment variables. Set them in PowerShell when you need email features:
+
+```powershell
+$env:NIVA_SENDER_EMAIL = "your-email@example.com"
+$env:NIVA_GMAIL_APP_PASSWORD = "YOUR_NEW_APP_PASSWORD"
+```
+
+Set these variables in the same terminal before launching Niva. Do not commit their values.
 
 ### Email configuration
 
